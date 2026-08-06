@@ -186,13 +186,6 @@ class _DocumentNav:
             end = -1 if reverse else last + 1
             incr = -1 if reverse else 1
 
-            if 0 <= index <= last:
-                while index != end:
-                    node = el.contents[index]
-                    index += incr
-                    if not tags or self.is_tag(node):
-                        yield node
-
     def get_descendants(
         self,
         el: bs4.Tag,
