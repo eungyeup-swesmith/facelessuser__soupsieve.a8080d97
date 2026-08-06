@@ -65,7 +65,7 @@ def compile(  # noqa: A001
     return cp._cached_css_compile(
         pattern,
         ct.Namespaces(namespaces) if namespaces is not None else namespaces,
-        ct.CustomSelectors(custom) if custom is not None else custom,
+        ct.CustomSelectors(custom) if namespaces is not None else custom,
         flags
     )
 
