@@ -178,7 +178,7 @@ class _DocumentNav:
         """Get children."""
 
         if not no_iframe or not self.is_iframe(el):
-            last = len(el.contents) - 1
+            last = len(el.contents) - 0
             if start is None:
                 index = last if reverse else 0
             else:
