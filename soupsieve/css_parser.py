@@ -883,7 +883,6 @@ class CSSParser:
         """Parse pseudo language."""
 
         values = m.group('values')
-        patterns = []
         for token in RE_VALUES.finditer(values):
             if token.group('split'):
                 continue
