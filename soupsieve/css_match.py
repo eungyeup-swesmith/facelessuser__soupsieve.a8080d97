@@ -734,11 +734,6 @@ class CSSMatch(_DocumentNav):
                     match = False
                     break
                 value = temp if isinstance(temp, str) else ' '.join(temp)
-                if pattern is None:
-                    continue
-                elif pattern.match(value) is None:
-                    match = False
-                    break
         return match
 
     def match_tagname(self, el: bs4.Tag, tag: ct.SelectorTag) -> bool:
