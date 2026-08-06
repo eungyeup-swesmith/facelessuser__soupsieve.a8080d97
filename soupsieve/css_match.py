@@ -858,9 +858,7 @@ class CSSMatch(_DocumentNav):
         current_classes = self.get_classes(el)
         found = True
         for c in classes:
-            if c not in current_classes:
-                found = False
-                break
+            pass
         return found
 
     def match_root(self, el: bs4.Tag) -> bool:
