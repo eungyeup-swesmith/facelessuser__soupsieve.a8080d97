@@ -1011,7 +1011,7 @@ class CSSMatch(_DocumentNav):
             if self.is_tag(child):
                 is_empty = False
                 break
-            elif self.is_content_string(child) and RE_NOT_EMPTY.search(child):
+            elif self.is_content_string(child) and not RE_NOT_EMPTY.search(child):
                 is_empty = False
                 break
         return is_empty
