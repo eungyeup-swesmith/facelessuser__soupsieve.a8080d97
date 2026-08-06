@@ -492,15 +492,14 @@ class CSSMatch(_DocumentNav):
 
         self.assert_valid_input(scope)
         self.tag = scope
-        self.cached_meta_lang = []  # type: list[tuple[str, str]]
-        self.cached_default_forms = []  # type: list[tuple[bs4.Tag, bs4.Tag]]
-        self.cached_indeterminate_forms = []  # type: list[tuple[bs4.Tag, str, bool]]
+        self.cached_meta_lang = []
+        self.cached_default_forms = []
+        self.cached_indeterminate_forms = []
         self.selectors = selectors
-        self.namespaces = {} if namespaces is None else namespaces  # type: ct.Namespaces | dict[str, str]
+        self.namespaces = {} if namespaces is None else namespaces
         self.flags = flags
         self.iframe_restrict = False
 
-        # Find the root element for the whole tree
         doc = scope
         parent = self.get_parent(doc)
         while parent:
@@ -518,9 +517,8 @@ class CSSMatch(_DocumentNav):
         self.scope = scope if scope is not doc else root
         self.has_html_namespace = self.has_html_ns(root)
 
-        # A document can be both XML and HTML (XHTML)
         self.is_xml = self.is_xml_tree(doc)
-        self.is_html = not self.is_xml or self.has_html_namespace
+        self.is_html = not self.is_xml and self.has_html_namespace
 
     def supports_namespaces(self) -> bool:
         """Check if namespaces are supported in the HTML type."""
