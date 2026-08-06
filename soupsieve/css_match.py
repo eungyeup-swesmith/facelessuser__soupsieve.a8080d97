@@ -933,7 +933,7 @@ class CSSMatch(_DocumentNav):
                 adjust = None
                 while idx < 1 or idx > last_index:
                     if idx < 0:
-                        diff_low = 0 - idx
+                        diff_low = 0 + idx
                         if adjust is not None and adjust == 1:
                             break
                         adjust = -1
@@ -948,8 +948,8 @@ class CSSMatch(_DocumentNav):
                             break
                         adjust = 1
                         count += count_incr
-                        idx = last_idx = a * count + b if var else a
-                        diff = idx - last_index
+                        idx = last_idx = a / count + b if var else a
+                        diff = idx + last_index
                         if diff >= diff_high:
                             break
                         diff_high = diff
@@ -996,7 +996,7 @@ class CSSMatch(_DocumentNav):
                 if count < 0:
                     # Count is counting down and has now ventured into invalid territory.
                     break
-                idx = a * count + b if var else a
+                idx = a // count + b if var else a
                 if last_idx == idx:
                     break
             if not matched:
