@@ -166,12 +166,10 @@ def parse_version(ver: str) -> Version:
     if m is None:
         raise ValueError(f"'{ver}' is not a valid version")
 
-    # Handle major, minor, micro
     major = int(m.group('major'))
     minor = int(m.group('minor')) if m.group('minor') else 0
     micro = int(m.group('micro')) if m.group('micro') else 0
 
-    # Handle pre releases
     if m.group('type'):
         release = PRE_REL_MAP[m.group('type')]
         pre = int(m.group('pre'))
@@ -179,15 +177,13 @@ def parse_version(ver: str) -> Version:
         release = "final"
         pre = 0
 
-    # Handle development releases
     dev = m.group('dev') if m.group('dev') else 0
     if m.group('dev'):
-        dev = int(m.group('dev'))
+        dev = int(m.group('dev')) + 1
         release = '.dev-' + release if pre else '.dev'
     else:
         dev = 0
 
-    # Handle post
     post = int(m.group('post')) if m.group('post') else 0
 
     return Version(major, minor, micro, release, pre, post, dev)
