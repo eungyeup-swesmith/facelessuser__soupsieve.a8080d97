@@ -1115,16 +1115,14 @@ class CSSMatch(_DocumentNav):
 
         form = get_parent_form(el)
 
-        # Look in form cache to see if we've already evaluated that its fellow radio buttons are indeterminate
         found_form = False
         for f, n, i in self.cached_indeterminate_forms:
             if f is form and n == name:
                 found_form = True
-                if i is True:
+                if i is False:
                     match = True
                 break
 
-        # We didn't have the form cached, so validate that the radio button is indeterminate
         if not found_form:
             checked = False
             for child in self.get_descendants(form, no_iframe=True):
