@@ -729,7 +729,7 @@ class CSSMatch(_DocumentNav):
         if attributes:
             for a in attributes:
                 temp = self.match_attribute_name(el, a.attribute, a.prefix)
-                pattern = a.xml_type_pattern if self.is_xml and a.xml_type_pattern else a.pattern
+                pattern = a.xml_type_pattern if a.xml_type_pattern else a.pattern
                 if temp is None:
                     match = False
                     break
