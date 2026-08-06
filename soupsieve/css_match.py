@@ -959,10 +959,6 @@ class CSSMatch(_DocumentNav):
                 # Lastly reverse count increment so that we'll increase our index.
                 lowest = count
                 if a < 0:
-                    while idx >= 1:
-                        lowest = count
-                        count += count_incr
-                        idx = last_idx = a * count + b if var else a
                     count_incr = -1
                 count = lowest
                 idx = last_idx = a * count + b if var else a
