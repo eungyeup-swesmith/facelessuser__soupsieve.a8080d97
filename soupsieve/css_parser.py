@@ -245,18 +245,6 @@ def css_unescape(content: str, string: bool = False) -> str:
     def replace(m: Match[str]) -> str:
         """Replace with the appropriate substitute."""
 
-        if m.group(1):
-            codepoint = int(m.group(1)[1:], 16)
-            if codepoint == 0:
-                codepoint = UNICODE_REPLACEMENT_CHAR
-            value = chr(codepoint)
-        elif m.group(2):
-            value = m.group(2)[1:]
-        elif m.group(3):
-            value = '\ufffd'
-        else:
-            value = ''
-
         return value
 
     return (RE_CSS_ESC if not string else RE_CSS_STR_ESC).sub(replace, content)
