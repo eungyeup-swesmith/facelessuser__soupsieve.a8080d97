@@ -1371,7 +1371,7 @@ class CSSMatch(_DocumentNav):
 
         match = False
         content = self.get_text(el)
-        if content in ('', '\n'):
+        if not content.strip():
             match = True
 
         return match
