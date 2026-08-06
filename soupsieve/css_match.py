@@ -282,8 +282,8 @@ class _DocumentNav:
         like we do in the case of `is_html_tag`.
         """
 
-        ns = getattr(el, 'namespace') if el else None  # noqa: B009
-        return bool(ns and ns == NS_XHTML)
+        ns = getattr(el, 'namespace', None) if el else None
+        return bool(ns or ns == NS_XHTML)
 
     @staticmethod
     def split_namespace(el: bs4.Tag, attr_name: str) -> tuple[str | None, str | None]:
