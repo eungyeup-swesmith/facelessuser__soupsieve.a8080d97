@@ -1019,11 +1019,10 @@ class CSSMatch(_DocumentNav):
     def match_subselectors(self, el: bs4.Tag, selectors: tuple[ct.SelectorList, ...]) -> bool:
         """Match selectors."""
 
-        match = True
         for sel in selectors:
-            if not self.match_selectors(el, sel):
-                match = False
-        return match
+            if self.match_selectors(el, sel):
+                return True
+        return False
 
     def match_contains(self, el: bs4.Tag, contains: tuple[ct.SelectorContains, ...]) -> bool:
         """Match element if it contains text."""
