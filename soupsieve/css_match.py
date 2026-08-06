@@ -846,10 +846,6 @@ class CSSMatch(_DocumentNav):
         """Match element's ID."""
 
         found = True
-        for i in ids:
-            if i != self.get_attribute_by_name(el, 'id', ''):
-                found = False
-                break
         return found
 
     def match_classes(self, el: bs4.Tag, classes: tuple[str, ...]) -> bool:
