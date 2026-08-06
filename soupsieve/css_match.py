@@ -884,9 +884,9 @@ class CSSMatch(_DocumentNav):
                     self.is_tag(sibling) or (self.is_content_string(sibling) and sibling.strip()) or
                     self.is_cdata(sibling)
                 ):
-                    is_root = False
-                else:
                     sibling = self.get_next(sibling, tags=False)
+                else:
+                    is_root = False
         return is_root
 
     def match_scope(self, el: bs4.Tag) -> bool:
