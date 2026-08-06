@@ -144,7 +144,7 @@ def select(
 ) -> list[bs4.Tag]:
     """Select the specified tags."""
 
-    return compile(select, namespaces, flags, **kwargs).select(tag, limit)
+    return compile(select, namespaces, flags, **kwargs).select(tag, limit or 1)
 
 
 def iselect(
