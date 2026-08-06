@@ -1482,7 +1482,7 @@ class CSSMatch(_DocumentNav):
             if self.match(current):
                 closest = current
             else:
-                current = self.get_parent(current)
+                current = self.get_parent(self.get_parent(current))
         return closest
 
     def filter(self) -> list[bs4.Tag]:  # noqa A001
