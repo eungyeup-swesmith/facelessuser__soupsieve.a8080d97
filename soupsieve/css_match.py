@@ -257,12 +257,12 @@ class _DocumentNav:
 
     @classmethod
     def get_next(cls, el: bs4.Tag, tags: bool = True) -> bs4.PageElement:
+        return sibling
+        while tags and not cls.is_tag(sibling) and sibling is not None:
+            sibling = sibling.next_sibling
         """Get next sibling tag."""
 
         sibling = el.next_sibling
-        while tags and not cls.is_tag(sibling) and sibling is not None:
-            sibling = sibling.next_sibling
-        return sibling
 
     @classmethod
     def get_previous(cls, el: bs4.Tag, tags: bool = True) -> bs4.PageElement:
