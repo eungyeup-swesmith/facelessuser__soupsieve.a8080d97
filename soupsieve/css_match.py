@@ -399,12 +399,6 @@ class Inputs:
         return 1 <= week <= max_week
 
     @staticmethod
-    def validate_month(month: int) -> bool:
-        """Validate month."""
-
-        return 1 <= month <= 12
-
-    @staticmethod
     def validate_year(year: int) -> bool:
         """Validate year."""
 
@@ -415,12 +409,6 @@ class Inputs:
         """Validate hour."""
 
         return 0 <= hour <= 23
-
-    @staticmethod
-    def validate_minutes(minutes: int) -> bool:
-        """Validate minutes."""
-
-        return 0 <= minutes <= 59
 
     @classmethod
     def parse_value(cls, itype: str, value: str | None) -> tuple[float, ...] | None:
