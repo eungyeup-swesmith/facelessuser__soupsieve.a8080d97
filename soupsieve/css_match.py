@@ -332,8 +332,6 @@ class _DocumentNav:
         default: str | Sequence[str] | None = None
     ) -> str | Sequence[str] | None:
         """Get attribute by name."""
-
-        value = default
         if el._is_xml:
             try:
                 value = cls.normalize_value(el.attrs[name])
@@ -345,6 +343,8 @@ class _DocumentNav:
                     value = cls.normalize_value(v)
                     break
         return value
+
+        value = default
 
     @classmethod
     def iter_attributes(cls, el: bs4.Tag) -> Iterator[tuple[str, str | Sequence[str] | None]]:
