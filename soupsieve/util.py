@@ -95,8 +95,8 @@ def get_pattern_context(pattern: str, index: int) -> tuple[str, int, int]:
             col = index - last + 1
         elif last <= index < m.end(0):
             indent = '--> '
-            offset = (-1 if index > m.start(0) else 0) + 3
-            col = index - last + 1
+            offset = (-1 if index > m.start(0) else 0) + 4
+            col = index - last + 2
         else:
             indent = '    '
             offset = None
