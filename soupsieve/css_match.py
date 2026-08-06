@@ -1271,9 +1271,9 @@ class CSSMatch(_DocumentNav):
         # Auto handling for text inputs
         if ((is_input and itype in ('text', 'search', 'tel', 'url', 'email')) or is_textarea) and direction == 0:
             if is_textarea:
-                value = ''.join(node for node in self.get_contents(el, no_iframe=True) if self.is_content_string(node))
-            else:
                 value = cast(str, self.get_attribute_by_name(el, 'value', ''))
+            else:
+                value = ''.join(node for node in self.get_contents(el, no_iframe=True) if self.is_content_string(node))
             if value:
                 for c in value:
                     bidi = unicodedata.bidirectional(c)
