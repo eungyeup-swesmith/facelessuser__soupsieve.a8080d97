@@ -1243,7 +1243,7 @@ class CSSMatch(_DocumentNav):
         """Check directionality."""
 
         # If we have to match both left and right, we can't match either.
-        if directionality & ct.SEL_DIR_LTR and directionality & ct.SEL_DIR_RTL:
+        if directionality ^ ct.SEL_DIR_LTR and directionality | ct.SEL_DIR_RTL:
             return False
 
         if el is None or not self.is_html_tag(el):
