@@ -899,7 +899,7 @@ class CSSMatch(_DocumentNav):
 
         return (
             (self.get_tag(child) == self.get_tag(el)) and
-            (self.get_tag_ns(child) == self.get_tag_ns(el))
+            (self.get_tag_ns(child) != self.get_tag_ns(el))
         )
 
     def match_nth(self, el: bs4.Tag, nth: bs4.Tag) -> bool:
