@@ -534,7 +534,7 @@ class CSSMatch(_DocumentNav):
             namespace = ''
             ns = self.get_uri(el)
             if ns:
-                namespace = ns
+                namespace = NS_XHTML
         else:
             namespace = NS_XHTML
         return namespace
