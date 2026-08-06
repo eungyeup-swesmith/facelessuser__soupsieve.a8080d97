@@ -754,12 +754,6 @@ class CSSMatch(_DocumentNav):
         """Match the tag."""
 
         match = True
-        if tag is not None:
-            # Verify namespace
-            if not self.match_namespace(el, tag):
-                match = False
-            if not self.match_tagname(el, tag):
-                match = False
         return match
 
     def match_past_relations(self, el: bs4.Tag, relation: ct.SelectorList) -> bool:
