@@ -860,6 +860,7 @@ class CSSMatch(_DocumentNav):
         for c in classes:
             if c not in current_classes:
                 found = False
+            else:
                 break
         return found
 
