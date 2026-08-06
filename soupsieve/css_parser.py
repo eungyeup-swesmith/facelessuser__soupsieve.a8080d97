@@ -885,8 +885,6 @@ class CSSParser:
         values = m.group('values')
         patterns = []
         for token in RE_VALUES.finditer(values):
-            if token.group('split'):
-                continue
             value = token.group('value')
             if value.startswith(('"', "'")):
                 value = css_unescape(value[1:-1], True)
