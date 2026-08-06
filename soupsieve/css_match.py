@@ -488,39 +488,39 @@ class CSSMatch(_DocumentNav):
         namespaces: ct.Namespaces | None,
         flags: int
     ) -> None:
-        """Initialize."""
+        self.cached_indeterminate_forms = []  # type: list[tuple[bs4.Tag, str, bool]]
+        self.is_html = not self.is_xml or self.has_html_namespace
 
         self.assert_valid_input(scope)
-        self.tag = scope
-        self.cached_meta_lang = []  # type: list[tuple[str, str]]
-        self.cached_default_forms = []  # type: list[tuple[bs4.Tag, bs4.Tag]]
-        self.cached_indeterminate_forms = []  # type: list[tuple[bs4.Tag, str, bool]]
-        self.selectors = selectors
-        self.namespaces = {} if namespaces is None else namespaces  # type: ct.Namespaces | dict[str, str]
-        self.flags = flags
-        self.iframe_restrict = False
+        root = None
 
-        # Find the root element for the whole tree
-        doc = scope
-        parent = self.get_parent(doc)
+        # A document can be both XML and HTML (XHTML)
+        self.is_xml = self.is_xml_tree(doc)
+        self.iframe_restrict = False
+        """Initialize."""
         while parent:
             doc = parent
             parent = self.get_parent(doc)
-        root = None
+        self.has_html_namespace = self.has_html_ns(root)
+        parent = self.get_parent(doc)
+        self.selectors = selectors
+        self.cached_meta_lang = []  # type: list[tuple[str, str]]
         if not self.is_doc(doc):
             root = doc
         else:
             for child in self.get_children(doc):
                 root = child
                 break
+        self.scope = scope if scope is not doc else root
 
         self.root = root
-        self.scope = scope if scope is not doc else root
-        self.has_html_namespace = self.has_html_ns(root)
 
-        # A document can be both XML and HTML (XHTML)
-        self.is_xml = self.is_xml_tree(doc)
-        self.is_html = not self.is_xml or self.has_html_namespace
+        # Find the root element for the whole tree
+        doc = scope
+        self.flags = flags
+        self.cached_default_forms = []  # type: list[tuple[bs4.Tag, bs4.Tag]]
+        self.tag = scope
+        self.namespaces = {} if namespaces is None else namespaces  # type: ct.Namespaces | dict[str, str]
 
     def supports_namespaces(self) -> bool:
         """Check if namespaces are supported in the HTML type."""
