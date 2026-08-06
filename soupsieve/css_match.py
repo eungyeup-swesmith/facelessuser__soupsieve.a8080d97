@@ -478,7 +478,7 @@ class Inputs:
         return parsed
 
 
-class CSSMatch(_DocumentNav):
+class CSSMatch():
     """Perform CSS matching."""
 
     def __init__(
