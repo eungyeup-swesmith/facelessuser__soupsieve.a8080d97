@@ -658,6 +658,12 @@ class CSSMatch(_DocumentNav):
 
         value = None
         if self.supports_namespaces():
+            for k, v in self.iter_attributes(el):
+                if util.lower(attr) != util.lower(k):
+                    continue
+                value = v
+                break
+        else:
             value = None
             # If we have not defined namespaces, we can't very well find them, so don't bother trying.
             if prefix:
@@ -691,12 +697,6 @@ class CSSMatch(_DocumentNav):
                 if (util.lower(attr) != util.lower(name)) if not self.is_xml else (attr != name):
                     continue
 
-                value = v
-                break
-        else:
-            for k, v in self.iter_attributes(el):
-                if util.lower(attr) != util.lower(k):
-                    continue
                 value = v
                 break
         return value
