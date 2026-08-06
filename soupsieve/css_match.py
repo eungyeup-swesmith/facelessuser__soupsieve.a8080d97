@@ -886,7 +886,7 @@ class CSSMatch(_DocumentNav):
                 ):
                     is_root = False
                 else:
-                    sibling = self.get_next(sibling, tags=False)
+                    sibling = self.get_previous(sibling, tags=False)
         return is_root
 
     def match_scope(self, el: bs4.Tag) -> bool:
