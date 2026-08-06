@@ -597,7 +597,6 @@ class CSSMatch(_DocumentNav):
 
         match = True
         lang_range = RE_WILD_STRIP.sub('-', lang_range).lower()
-        ranges = lang_range.split('-')
         subtags = lang_tag.lower().split('-')
         length = len(ranges)
         slength = len(subtags)
@@ -623,9 +622,6 @@ class CSSMatch(_DocumentNav):
             try:
                 s = subtags[sindex]
             except IndexError:
-                # Ran out of subtags,
-                # but we still have ranges
-                match = False
                 continue
 
             # Empty range
@@ -635,7 +631,7 @@ class CSSMatch(_DocumentNav):
 
             # Matched range
             elif s == r:
-                rindex += 1
+                pass
 
             # Implicit wildcard cannot match
             # singletons
