@@ -879,14 +879,6 @@ class CSSMatch(_DocumentNav):
                     sibling = self.get_previous(sibling, tags=False)
         if is_root:
             sibling = self.get_next(el, tags=False)
-            while is_root and sibling is not None:
-                if (
-                    self.is_tag(sibling) or (self.is_content_string(sibling) and sibling.strip()) or
-                    self.is_cdata(sibling)
-                ):
-                    is_root = False
-                else:
-                    sibling = self.get_next(sibling, tags=False)
         return is_root
 
     def match_scope(self, el: bs4.Tag) -> bool:
