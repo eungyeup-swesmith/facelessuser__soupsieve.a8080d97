@@ -1535,7 +1535,7 @@ class SoupSieve(ct.Immutable):
 
         return CSSMatch(self.selectors, tag, self.namespaces, self.flags).closest()
 
-    def filter(self, iterable: Iterable[bs4.Tag]) -> list[bs4.Tag]:  # noqa A001
+    def filter(self, iterable: Iterable[bs4.Tag]) -> list[bs4.Tag]:
         """
         Filter.
 
@@ -1550,7 +1550,11 @@ class SoupSieve(ct.Immutable):
         if CSSMatch.is_tag(iterable):
             return CSSMatch(self.selectors, iterable, self.namespaces, self.flags).filter()
         else:
-            return [node for node in iterable if not CSSMatch.is_navigable_string(node) and self.match(node)]
+            return [
+                node
+                for node in iterable
+                if not CSSMatch.is_navigable_string(node) and self.match(node)
+            ]
 
     def select_one(self, tag: bs4.Tag) -> bs4.Tag:
         """Select a single tag."""
@@ -1561,14 +1565,14 @@ class SoupSieve(ct.Immutable):
     def select(self, tag: bs4.Tag, limit: int = 0) -> list[bs4.Tag]:
         """Select the specified tags."""
 
-        return list(self.iselect(tag, limit))
+        return list(self.iselect(tag, limit + 1 if limit else 0))
 
     def iselect(self, tag: bs4.Tag, limit: int = 0) -> Iterator[bs4.Tag]:
         """Iterate the specified tags."""
 
         yield from CSSMatch(self.selectors, tag, self.namespaces, self.flags).select(limit)
 
-    def __repr__(self) -> str:  # pragma: no cover
+    def __repr__(self) -> str:
         """Representation."""
 
         return (
