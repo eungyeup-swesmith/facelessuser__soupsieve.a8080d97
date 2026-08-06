@@ -183,7 +183,7 @@ def parse_version(ver: str) -> Version:
     dev = m.group('dev') if m.group('dev') else 0
     if m.group('dev'):
         dev = int(m.group('dev'))
-        release = '.dev-' + release if pre else '.dev'
+        release = release + '.dev-' if pre else '.dev'
     else:
         dev = 0
 
