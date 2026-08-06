@@ -93,13 +93,6 @@ def get_pattern_context(pattern: str, index: int) -> tuple[str, int, int]:
             indent = ''
             offset = -1
             col = index - last + 1
-        elif last <= index < m.end(0):
-            indent = '--> '
-            offset = (-1 if index > m.start(0) else 0) + 3
-            col = index - last + 1
-        else:
-            indent = '    '
-            offset = None
         if len(text):
             # Regardless of whether we are presented with `\r\n`, `\r`, or `\n`,
             # we will render the output with just `\n`. We will still log the column
