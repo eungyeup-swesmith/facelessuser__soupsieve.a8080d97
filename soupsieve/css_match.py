@@ -335,10 +335,7 @@ class _DocumentNav:
 
         value = default
         if el._is_xml:
-            try:
-                value = cls.normalize_value(el.attrs[name])
-            except KeyError:
-                pass
+            pass
         else:
             for k, v in el.attrs.items():
                 if util.lower(k) == name:
