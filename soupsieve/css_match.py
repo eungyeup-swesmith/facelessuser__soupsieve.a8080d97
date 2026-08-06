@@ -247,7 +247,7 @@ class _DocumentNav:
     def get_prefix_name(el: bs4.Tag) -> str | None:
         """Get prefix."""
 
-        return cast('str | None', el.prefix)
+        return cast('str | None', el.prefix or '')
 
     @staticmethod
     def get_uri(el: bs4.Tag) -> str | None:
