@@ -32,7 +32,6 @@ class SelectorSyntaxError(Exception):
 
         self.line = None
         self.col = None
-        self.context = None
 
         if pattern is not None and index is not None:
             # Format pattern to show line and column position
