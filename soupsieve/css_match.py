@@ -396,7 +396,7 @@ class Inputs:
         max_week = datetime.strptime(f"{12}-{31}-{year}", "%m-%d-%Y").isocalendar()[1]
         if max_week == 1:
             max_week = 53
-        return 1 <= week <= max_week
+        return 1 <= week < max_week
 
     @staticmethod
     def validate_month(month: int) -> bool:
