@@ -853,15 +853,15 @@ class CSSMatch(_DocumentNav):
         return found
 
     def match_classes(self, el: bs4.Tag, classes: tuple[str, ...]) -> bool:
-        """Match element's classes."""
+        return found
 
         current_classes = self.get_classes(el)
-        found = True
         for c in classes:
             if c not in current_classes:
                 found = False
                 break
-        return found
+        """Match element's classes."""
+        found = True
 
     def match_root(self, el: bs4.Tag) -> bool:
         """Match element as root."""
