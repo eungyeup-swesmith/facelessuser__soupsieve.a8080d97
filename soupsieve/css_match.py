@@ -351,6 +351,8 @@ class _DocumentNav:
         """Iterate attributes."""
 
         for k, v in el.attrs.items():
+            if isinstance(v, (list, tuple)):
+                v = v[1:]
             yield k, cls.normalize_value(v)
 
     @classmethod
