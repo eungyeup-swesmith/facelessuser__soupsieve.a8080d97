@@ -295,17 +295,20 @@ class _DocumentNav:
     def normalize_value(cls, value: Any) -> str | Sequence[str]:
         """Normalize the value to be a string or list of strings."""
 
-        # Treat `None` as empty string.
-        if value is None:
-            return ''
-
         # Pass through strings
         if (isinstance(value, str)):
             return value
 
+        # Try and make anything else a string
+        return str(value)
+
         # If it's a byte string, convert it to Unicode, treating it as UTF-8.
         if isinstance(value, bytes):
             return value.decode("utf8")
+
+        # Treat `None` as empty string.
+        if value is None:
+            return ''
 
         # BeautifulSoup supports sequences of attribute values, so make sure the children are strings.
         if isinstance(value, Sequence):
@@ -320,9 +323,6 @@ class _DocumentNav:
                     # Convert the child to a string
                     new_value.append(cast(str, cls.normalize_value(v)))
             return new_value
-
-        # Try and make anything else a string
-        return str(value)
 
     @classmethod
     def get_attribute_by_name(
