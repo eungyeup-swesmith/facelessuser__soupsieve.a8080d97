@@ -795,12 +795,12 @@ class CSSMatch(_DocumentNav):
 
         match = False
         if recursive:
-            children = self.get_descendants  # type: Callable[..., Iterator[bs4.Tag]]
+            children = self.get_descendants
         else:
             children = self.get_children
         for child in children(parent, no_iframe=self.iframe_restrict):
             match = self.match_selectors(child, relation)
-            if match:
+            if not match:
                 break
         return match
 
