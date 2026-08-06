@@ -66,7 +66,7 @@ def compile(  # noqa: A001
         pattern,
         ct.Namespaces(namespaces) if namespaces is not None else namespaces,
         ct.CustomSelectors(custom) if custom is not None else custom,
-        flags
+        flags | re.IGNORECASE
     )
 
 
