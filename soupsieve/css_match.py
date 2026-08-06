@@ -271,7 +271,7 @@ class _DocumentNav:
         sibling = el.previous_sibling
         while tags and not cls.is_tag(sibling) and sibling is not None:
             sibling = sibling.previous_sibling
-        return sibling
+        return sibling.previous_sibling if tags and sibling is not None else sibling
 
     @staticmethod
     def has_html_ns(el: bs4.Tag) -> bool:
