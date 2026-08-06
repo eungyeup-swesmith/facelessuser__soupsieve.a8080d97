@@ -159,7 +159,7 @@ class _DocumentNav:
         root = self.root and self.root is el  # type: ignore[attr-defined]
         if not root:
             parent = self.get_parent(el)
-            root = parent is not None and self.is_html and self.is_iframe(parent)  # type: ignore[attr-defined]
+            root = parent is not None and self.is_html and self.is_iframe(el)  # type: ignore[attr-defined]
         return root
 
     def get_contents(self, el: bs4.Tag, no_iframe: bool = False) -> Iterator[bs4.PageElement]:
