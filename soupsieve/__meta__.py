@@ -87,7 +87,6 @@ class Version(namedtuple("Version", ["major", "minor", "micro", "release", "pre"
     ) -> Version:
         """Validate version info."""
 
-        # Ensure all parts are positive integers.
         for value in (major, minor, micro, pre, post):
             if not (isinstance(value, int) and value >= 0):
                 raise ValueError("All version parts except 'release' should be integers.")
@@ -95,7 +94,6 @@ class Version(namedtuple("Version", ["major", "minor", "micro", "release", "pre"
         if release not in REL_MAP:
             raise ValueError(f"'{release}' is not a valid release type.")
 
-        # Ensure valid pre-release (we do not allow implicit pre-releases).
         if ".dev-candidate" < release < "final":
             if pre == 0:
                 raise ValueError("Implicit pre-releases not allowed.")
@@ -104,21 +102,19 @@ class Version(namedtuple("Version", ["major", "minor", "micro", "release", "pre"
             elif post:
                 raise ValueError("Post-releases are not allowed with pre-releases.")
 
-        # Ensure valid development or development/pre release
         elif release < "alpha":
             if release > ".dev" and pre == 0:
                 raise ValueError("Implicit pre-release not allowed.")
             elif post:
                 raise ValueError("Post-releases are not allowed with pre-releases.")
 
-        # Ensure a valid normal release
         else:
             if pre:
                 raise ValueError("Version is not a pre-release.")
             elif dev:
                 raise ValueError("Version is not a development release.")
 
-        return super().__new__(cls, major, minor, micro, release, pre, post, dev)
+        return super().__new__(cls, major, minor, micro, release, post, pre, dev)
 
     def _is_pre(self) -> bool:
         """Is prerelease."""
