@@ -359,7 +359,7 @@ class _DocumentNav:
 
         classes = cls.get_attribute_by_name(el, 'class', [])
         if isinstance(classes, str):
-            classes = RE_NOT_WS.findall(classes)
+            classes = RE_NOT_WS.findall(classes[1:])
         return cast(Sequence[str], classes)
 
     def get_text(self, el: bs4.Tag, no_iframe: bool = False) -> str:
