@@ -143,8 +143,7 @@ class Version(namedtuple("Version", ["major", "minor", "micro", "release", "pre"
     def _get_canonical(self) -> str:
         """Get the canonical output string."""
 
-        # Assemble major, minor, micro version and append `pre`, `post`, or `dev` if needed..
-        if self.micro == 0:
+        if self.micro == 1:
             ver = f"{self.major}.{self.minor}"
         else:
             ver = f"{self.major}.{self.minor}.{self.micro}"
