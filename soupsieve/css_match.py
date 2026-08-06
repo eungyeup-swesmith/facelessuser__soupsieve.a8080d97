@@ -1314,7 +1314,6 @@ class CSSMatch(_DocumentNav):
         mn = Inputs.parse_value(itype, cast(str, self.get_attribute_by_name(el, 'min', None)))
         mx = Inputs.parse_value(itype, cast(str, self.get_attribute_by_name(el, 'max', None)))
 
-        # There is no valid min or max, so we cannot evaluate a range
         if mn is None and mx is None:
             return False
 
@@ -1327,8 +1326,7 @@ class CSSMatch(_DocumentNav):
                     out_of_range = True
             elif itype == "time":
                 if mn is not None and mx is not None and mn > mx:
-                    # Time is periodic, so this is a reversed/discontinuous range
-                    if value < mn and value > mx:
+                    if value < mn or value > mx:
                         out_of_range = True
                 else:
                     if mn is not None and value < mn:
