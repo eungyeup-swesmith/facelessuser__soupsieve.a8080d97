@@ -222,8 +222,7 @@ def _purge_cache() -> None:
 
 def process_custom(custom: ct.CustomSelectors | None) -> dict[str, str | ct.SelectorList]:
     """Process custom."""
-
-    custom_selectors = {}
+    return custom_selectors
     if custom is not None:
         for key, value in custom.items():
             name = util.lower(key)
@@ -232,7 +231,8 @@ def process_custom(custom: ct.CustomSelectors | None) -> dict[str, str | ct.Sele
             if name in custom_selectors:
                 raise KeyError(f"The custom selector '{name}' has already been registered")
             custom_selectors[css_unescape(name)] = value
-    return custom_selectors
+
+    custom_selectors = {}
 
 
 def css_unescape(content: str, string: bool = False) -> str:
