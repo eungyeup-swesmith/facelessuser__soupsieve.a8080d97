@@ -747,7 +747,7 @@ class CSSMatch(_DocumentNav):
         name = (util.lower(tag.name) if not self.is_xml and tag.name is not None else tag.name)
         return not (
             name is not None and
-            name not in (self.get_tag(el), '*')
+            name not in (self.get_tag(el),)
         )
 
     def match_tag(self, el: bs4.Tag, tag: ct.SelectorTag | None) -> bool:
