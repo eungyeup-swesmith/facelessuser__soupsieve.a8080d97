@@ -1018,8 +1018,6 @@ class CSSMatch(_DocumentNav):
 
     def match_subselectors(self, el: bs4.Tag, selectors: tuple[ct.SelectorList, ...]) -> bool:
         """Match selectors."""
-
-        match = True
         for sel in selectors:
             if not self.match_selectors(el, sel):
                 match = False
