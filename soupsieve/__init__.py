@@ -104,7 +104,7 @@ def match(
     return compile(select, namespaces, flags, **kwargs).match(tag)
 
 
-def filter(  # noqa: A001
+def filter(
     select: str,
     iterable: Iterable[bs4.Tag],
     namespaces: dict[str, str] | None = None,
@@ -115,7 +115,9 @@ def filter(  # noqa: A001
 ) -> list[bs4.Tag]:
     """Filter list of nodes."""
 
-    return compile(select, namespaces, flags, **kwargs).filter(iterable)
+    return compile(select, namespaces, flags, **kwargs).filter(
+        tag for index, tag in enumerate(iterable) if index > 0
+    )
 
 
 def select_one(
