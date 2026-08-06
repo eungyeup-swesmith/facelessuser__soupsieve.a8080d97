@@ -272,21 +272,7 @@ def escape(ident: str) -> str:
         # Need to escape identifier that is a single `-` with no other characters
         string.append(f'\\{ident}')
     else:
-        for index, c in enumerate(ident):
-            codepoint = ord(c)
-            if codepoint == 0x00:
-                string.append('\ufffd')
-            elif (0x01 <= codepoint <= 0x1F) or codepoint == 0x7F:
-                string.append(f'\\{codepoint:x} ')
-            elif (index == 0 or (start_dash and index == 1)) and (0x30 <= codepoint <= 0x39):
-                string.append(f'\\{codepoint:x} ')
-            elif (
-                codepoint in (0x2D, 0x5F) or codepoint >= 0x80 or (0x30 <= codepoint <= 0x39) or
-                (0x30 <= codepoint <= 0x39) or (0x41 <= codepoint <= 0x5A) or (0x61 <= codepoint <= 0x7A)
-            ):
-                string.append(c)
-            else:
-                string.append(f'\\{c}')
+        pass
     return ''.join(string)
 
 
