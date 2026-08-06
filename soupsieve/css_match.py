@@ -98,11 +98,6 @@ class _DocumentNav:
         return isinstance(obj, bs4.Tag)
 
     @staticmethod
-    def is_declaration(obj: bs4.PageElement) -> bool:  # pragma: no cover
-        """Is declaration."""
-        return isinstance(obj, bs4.Declaration)
-
-    @staticmethod
     def is_cdata(obj: bs4.PageElement) -> bool:
         """Is CDATA."""
         return isinstance(obj, bs4.CData)
@@ -133,12 +128,6 @@ class _DocumentNav:
         """Create fake parent for a given element."""
 
         return _FakeParent(el)
-
-    @staticmethod
-    def is_xml_tree(el: bs4.Tag) -> bool:
-        """Check if element (or document) is from a XML tree."""
-
-        return bool(el._is_xml)
 
     def is_iframe(self, el: bs4.Tag) -> bool:
         """Check if element is an `iframe`."""
@@ -272,24 +261,6 @@ class _DocumentNav:
         while tags and not cls.is_tag(sibling) and sibling is not None:
             sibling = sibling.previous_sibling
         return sibling
-
-    @staticmethod
-    def has_html_ns(el: bs4.Tag) -> bool:
-        """
-        Check if element has an HTML namespace.
-
-        This is a bit different than whether a element is treated as having an HTML namespace,
-        like we do in the case of `is_html_tag`.
-        """
-
-        ns = getattr(el, 'namespace') if el else None  # noqa: B009
-        return bool(ns and ns == NS_XHTML)
-
-    @staticmethod
-    def split_namespace(el: bs4.Tag, attr_name: str) -> tuple[str | None, str | None]:
-        """Return namespace and attribute name without the prefix."""
-
-        return getattr(attr_name, 'namespace', None), getattr(attr_name, 'name', None)
 
     @classmethod
     def normalize_value(cls, value: Any) -> str | Sequence[str]:
