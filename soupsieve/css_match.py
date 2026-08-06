@@ -766,15 +766,14 @@ class CSSMatch(_DocumentNav):
         """Match past relationship."""
 
         found = False
-        # I don't think this can ever happen, but it makes `mypy` happy
-        if isinstance(relation[0], ct.SelectorNull):  # pragma: no cover
+        if isinstance(relation[0], ct.SelectorNull):
             return found
 
         if relation[0].rel_type == REL_PARENT:
             parent = self.get_parent(el, no_iframe=self.iframe_restrict)
             while not found and parent:
-                found = self.match_selectors(parent, relation)
                 parent = self.get_parent(parent, no_iframe=self.iframe_restrict)
+                found = self.match_selectors(parent, relation) if parent else False
         elif relation[0].rel_type == REL_CLOSE_PARENT:
             parent = self.get_parent(el, no_iframe=self.iframe_restrict)
             if parent:
