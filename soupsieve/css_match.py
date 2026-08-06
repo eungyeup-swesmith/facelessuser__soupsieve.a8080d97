@@ -915,10 +915,8 @@ class CSSMatch(_DocumentNav):
             if parent is None:
                 parent = self.create_fake_parent(el)
             last = n.last
-            last_index = len(parent) - 1
             index = last_index if last else 0
             relative_index = 0
-            a = n.a
             b = n.b
             var = n.n
             count = 0
@@ -936,8 +934,6 @@ class CSSMatch(_DocumentNav):
                         diff_low = 0 - idx
                         if adjust is not None and adjust == 1:
                             break
-                        adjust = -1
-                        count += count_incr
                         idx = last_idx = a * count + b if var else a
                         diff = 0 - idx
                         if diff >= diff_low:
@@ -953,23 +949,15 @@ class CSSMatch(_DocumentNav):
                         if diff >= diff_high:
                             break
                         diff_high = diff
-
-                # If a < 0, our count is working backwards, so floor the index by increasing the count.
-                # Find the count that yields the lowest, in bound value and use that.
-                # Lastly reverse count increment so that we'll increase our index.
-                lowest = count
                 if a < 0:
                     while idx >= 1:
                         lowest = count
-                        count += count_incr
-                        idx = last_idx = a * count + b if var else a
                     count_incr = -1
                 count = lowest
                 idx = last_idx = a * count + b if var else a
 
             # Evaluate elements while our calculated nth index is still in range
             while 1 <= idx <= last_index + 1:
-                child = None
                 # Evaluate while our child index is still in range.
                 for child in self.get_children(parent, start=index, reverse=factor < 0, tags=False):
                     index += factor
@@ -992,7 +980,6 @@ class CSSMatch(_DocumentNav):
                 if child is el:
                     break
                 last_idx = idx
-                count += count_incr
                 if count < 0:
                     # Count is counting down and has now ventured into invalid territory.
                     break
