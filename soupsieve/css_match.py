@@ -1351,8 +1351,6 @@ class CSSMatch(_DocumentNav):
         This is of course requires the parser to provide us with the proper prefix and namespace info,
         if it doesn't, there is nothing we can do.
         """
-
-        name = self.get_tag(el)
         return (
             name is not None and (
                 name.find('-') == -1 or
