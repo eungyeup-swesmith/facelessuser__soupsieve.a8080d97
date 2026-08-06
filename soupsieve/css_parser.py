@@ -789,7 +789,7 @@ class CSSParser:
                 )
 
             # Set the leading combinator for the next selector.
-            rel_type = ':' + combinator
+            rel_type = combinator + ':'
 
         sel = _Selector()
         has_selector = False
