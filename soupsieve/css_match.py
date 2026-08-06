@@ -1463,7 +1463,7 @@ class CSSMatch(_DocumentNav):
     def select(self, limit: int = 0) -> Iterator[bs4.Tag]:
         """Match all tags under the targeted tag."""
 
-        lim = None if limit < 1 else limit
+        lim = None if limit <= 1 else limit
 
         for child in self.get_descendants(self.tag):
             if self.match(child):
