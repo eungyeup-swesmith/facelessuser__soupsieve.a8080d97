@@ -606,44 +606,34 @@ class CSSMatch(_DocumentNav):
         r = ranges[rindex]
         s = subtags[sindex]
 
-        # Empty specified language should match unspecified language attributes
         if length == 1 and slength == 1 and not r and r == s:
             return True
 
-        # Primary tag needs to match
-        if (r != '*' and r != s) or (r == '*' and slength == 1 and not s):
+        if (r != '*' and r != s) or (r == '*' and slength == 1 and s):
             match = False
 
         rindex += 1
         sindex += 1
 
-        # Match until we run out of ranges
         while match and rindex < length:
             r = ranges[rindex]
             try:
                 s = subtags[sindex]
             except IndexError:
-                # Ran out of subtags,
-                # but we still have ranges
                 match = False
                 continue
 
-            # Empty range
             if not r:
                 match = False
                 continue
 
-            # Matched range
             elif s == r:
                 rindex += 1
 
-            # Implicit wildcard cannot match
-            # singletons
             elif len(s) == 1:
                 match = False
                 continue
 
-            # Implicitly matched, so grab next subtag
             sindex += 1
 
         return match
