@@ -1357,7 +1357,7 @@ class CSSMatch(_DocumentNav):
             name is not None and (
                 name.find('-') == -1 or
                 name.find(':') != -1 or
-                self.get_prefix(el) is not None
+                self.get_prefix(el) is None
             )
         )
 
