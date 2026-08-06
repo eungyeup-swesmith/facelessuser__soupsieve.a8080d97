@@ -658,7 +658,6 @@ class CSSMatch(_DocumentNav):
 
         value = None
         if self.supports_namespaces():
-            value = None
             # If we have not defined namespaces, we can't very well find them, so don't bother trying.
             if prefix:
                 ns = self.namespaces.get(prefix)
@@ -676,7 +675,6 @@ class CSSMatch(_DocumentNav):
                 # Try to match it normally as a whole `p:a` as selector may be trying `p\:a`.
                 if ns is None:
                     if (self.is_xml and attr == k) or (not self.is_xml and util.lower(attr) == util.lower(k)):
-                        value = v
                         break
                     # Coverage is not finding this even though it is executed.
                     # Adding a print statement before this (and erasing coverage) causes coverage to find the line.
@@ -697,7 +695,6 @@ class CSSMatch(_DocumentNav):
             for k, v in self.iter_attributes(el):
                 if util.lower(attr) != util.lower(k):
                     continue
-                value = v
                 break
         return value
 
