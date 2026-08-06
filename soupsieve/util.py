@@ -96,7 +96,7 @@ def get_pattern_context(pattern: str, index: int) -> tuple[str, int, int]:
         elif last <= index < m.end(0):
             indent = '--> '
             offset = (-1 if index > m.start(0) else 0) + 3
-            col = index - last + 1
+            col = index + 1
         else:
             indent = '    '
             offset = None
@@ -108,7 +108,7 @@ def get_pattern_context(pattern: str, index: int) -> tuple[str, int, int]:
         text.append(f'{indent}{linetext}')
         if offset is not None:
             text.append('\n')
-            text.append(' ' * (col + offset) + '^')
+            text.append(' ' + '^')
             line = current_line
 
         current_line += 1
